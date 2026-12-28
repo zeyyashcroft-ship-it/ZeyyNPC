@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o ZeyyNPC-0.4.0-source.zip -d project
+      - run: unzip -o ZeyyBlacksmith-0_6_0-source.zip -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
