@@ -13,4 +13,8 @@ jobs:
         run: |
           for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done
           f=$(find . -name settings.gradle | head -n 1)
-          if [ -z "$f" ]; then echo "sett
+          if [ -z "$f" ]; then echo "settings.gradle tidak ditemukan"; ls -R; exit 1; fi
+          cd "$(dirname "$f")"
+          gradle build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with: { name: ZeyyNPC, path: '**/build/libs/*.jar' }
